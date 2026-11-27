@@ -13,6 +13,7 @@ terraform.tfvars
 *.tfvars
 !*.tfvars.example
 !*.tfvars_example
+.env
 
 # Артефакты
 tfplan

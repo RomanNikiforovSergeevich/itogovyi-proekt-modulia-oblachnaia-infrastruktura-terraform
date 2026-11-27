@@ -133,6 +133,7 @@ resource "yandex_mdb_mysql_user" "app-user" {
   password   = var.db_password
   permission {
     database_name = yandex_mdb_mysql_database.app-db.name
+    roles         = ["ALL"]
   }
 }
 

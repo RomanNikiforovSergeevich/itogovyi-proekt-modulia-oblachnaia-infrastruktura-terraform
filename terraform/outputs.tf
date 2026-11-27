@@ -12,3 +12,7 @@ output "mysql_cluster_id" {
   value       = yandex_mdb_mysql_cluster.app-mysql.id
   description = "ID of the MySQL cluster"
 }
+
+output "mysql_fqdn" {
+  value = yandex_mdb_mysql_cluster.app-mysql.host[0].fqdn
+}
