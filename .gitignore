@@ -14,6 +14,11 @@ terraform.tfvars
 !*.tfvars.example
 !*.tfvars_example
 .env
+authorized_key.json
+*.json
+docker-compose.generated.yml
+errored.tfstate
+state_backup.json
 
 # Артефакты
 tfplan

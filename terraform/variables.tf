@@ -25,3 +25,9 @@ variable "db_password" {
   type        = string
   sensitive   = true
 }
+
+variable "sa_key_file" {
+  description = "Path to Yandex Cloud service account authorized key file (JSON)"
+  type        = string
+  default     = "authorized_key.json"
+}

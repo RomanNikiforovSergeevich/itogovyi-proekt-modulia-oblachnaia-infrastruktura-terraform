@@ -6,8 +6,16 @@ app = FastAPI()
 
 DB_HOST = os.getenv("DB_HOST", "localhost")
 DB_USER = os.getenv("DB_USER", "app_user")
-DB_PASSWORD = os.getenv("DB_PASSWORD", "")
 DB_NAME = os.getenv("DB_NAME", "app_db")
+
+DB_PASSWORD_FILE = os.getenv("DB_PASSWORD_FILE", "/run/secrets/db_password")
+
+def get_db_password():
+    try:
+        with open(DB_PASSWORD_FILE, "r") as f:
+            return f.read().strip()
+    except FileNotFoundError:
+        return "" 
 
 @app.get("/")
 def read_root():
@@ -15,12 +23,12 @@ def read_root():
 
 @app.get("/health")
 def health_check():
-
+    password = get_db_password()
     try:
         connection = mysql.connector.connect(
             host=DB_HOST,
             user=DB_USER,
-            password=DB_PASSWORD,
+            password=password,
             database=DB_NAME
         )
         connection.close()
